@@ -22,4 +22,8 @@ uv run jupyter lab starter.ipynb
 
 One ONNX file with input `coords` (float32 `[batch, 2]`, longitude/latitude in degrees) and output `logits` (`[batch, 11]`, WorldCover classes in code order).
 
+## Submitting
+
+The notebook's last section uploads `outputs/submission.zip` to the [competition](https://huggingface.co/spaces/taylor-geospatial/neural-earth-fields-competition) and waits for its scores, so you don't have to download the ZIP and use the web page. It needs a Hugging Face account registered for the hackathon and a token from [huggingface.co/settings/tokens](https://huggingface.co/settings/tokens) ("Read" is enough): in Colab save it as the secret `HF_TOKEN`; locally run `hf auth login` once, or paste it when the notebook asks. Give each submission a new name and log it against the commit that produced it.
+
 Data: ESA WorldCover 10 m 2021 v200, © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), sampled at HEALPix points by [data-preprocessing](https://github.com/neuralearthfields/data-preprocessing).
