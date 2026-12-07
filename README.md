@@ -4,8 +4,8 @@
 
 Train a model that maps longitude/latitude to one of 11 [ESA WorldCover](https://esa-worldcover.org) land-cover classes. Two scores:
 
-- **Most Efficient Overfitter:** memorize all 5,504,940 points of a 5 km land grid with as few stored values as possible. Efficiency score S = P + E², with P the stored values in your ONNX file and E the misclassified points; lower is better, exact fits (E = 0) rank first.
-- **Overparameterized Interpolator:** accuracy at held-out 1 km locations, with no penalty on model size; higher is better. The starter notebook estimates it on a small set of random test points; the final evaluation runs separately on the 1 km grid.
+- **Most Efficient Overfitter:** memorize all 5,504,940 training points over land with as few stored values as possible. Efficiency score S = P + E², with P the stored values in your ONNX file and E the misclassified points; lower is better, exact fits (E = 0) rank first.
+- **Overparameterized Interpolator:** accuracy at held-out locations, with no penalty on model size; higher is better. The starter notebook estimates it on a small set of random test points; the final evaluation runs separately on a larger set of held-out points.
 
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/neuralearthfields/neuralearthfields-starter/blob/main/starter.ipynb)
 
@@ -26,4 +26,4 @@ One ONNX file with input `coords` (float32 `[batch, 2]`, longitude/latitude in d
 
 The notebook's last section uploads `outputs/submission.zip` to the [competition](https://huggingface.co/spaces/taylor-geospatial/neural-earth-fields-competition) and waits for its scores, so you don't have to download the ZIP and use the web page. It needs a Hugging Face account registered for the hackathon and a token from [huggingface.co/settings/tokens](https://huggingface.co/settings/tokens) ("Read" is enough): in Colab save it as the secret `HF_TOKEN`; locally run `hf auth login` once, or paste it when the notebook asks. Give each submission a new name and log it against the commit that produced it.
 
-Data: ESA WorldCover 10 m 2021 v200, © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), sampled at HEALPix points by [data-preprocessing](https://github.com/neuralearthfields/data-preprocessing).
+Data: ESA WorldCover 10 m 2021 v200, © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
